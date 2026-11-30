@@ -1,34 +1,25 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        # two strings
-        # if both anagrams of eachother return True
-        # if not False
+        # an anagram is a word which shares all the same chars as another word
+        # return true if a string is an anagram of the original
 
-        # same amount for each specific char
-# done
-        # iterate through one add to hashMap with value
-        # as we iterate through second remove each char from map 
-        # by end if map empty return True
-        # otherwise return False
+        dic = defaultdict(int)
 
-        # basecase: strings diff len, return False
-
-        if len(s) != len(t):
+        if len(t) != len(s):
             return False
 
 
-        charMap = defaultdict(int)
-        
         for c in s:
-            charMap[c] += 1
+            dic[c] += 1
 
         for c in t:
-            charMap[c] -= 1
-            if charMap[c] == 0:
-                del charMap[c]
-        
-        print(charMap)
-        if not charMap:
-            return True
+            print(c)
+            if c in dic and dic[c] != 0:
+                print('remove')
+                dic[c] -= 1
+            else:
+                print('false')
+                return False
 
-        return False
+        return True
+            
