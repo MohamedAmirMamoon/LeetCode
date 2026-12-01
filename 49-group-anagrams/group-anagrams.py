@@ -1,23 +1,14 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        # array of strs
-        # group all of the anagrams together
+       # group strings together by anagram 
 
+       # each set(default dict) of a string is added to a dictionary with a list
 
-        # hwo can we group them
+        group = defaultdict(list)
+        for s in strs:
+            item = tuple(sorted(s))
+            group[item].append(s)
 
-
+        return list(group.values())
         
-        map = defaultdict(list)
-
-        for str in strs:
-            charMap = 26 * [0]
-            # add each strings defaultdcit into map as key, value is gonna be the list of anagrams within that group
-            # then return all the values not keys in the map        
-            for c in str:
-                charMap[ord(c) - ord('a')] += 1
-            map[tuple(charMap)].append(str)
-            del charMap
-
-        # return our values
-        return list(map.values())
+    
