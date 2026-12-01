@@ -1,40 +1,21 @@
 class Solution:
     def topKFrequent(self, nums: list[int], k: int) -> list[int]:
-        # nums and k, return the k most frequent
-        # we want to track the most frequent elements
-        # figure out a way to count each element
+        # return k most frequent items 
 
-        # maybe a heap?
+        # add all items to a dictionary, default - O(n)
+        # we sort the dictionary into a list upto a certain point and return that - O()
 
-        # with an array we iterate through
-        # we can store a default dict and sort by values? and return the top 3 with an array?
-        # O(n) by adding to map
-        # instead of sort we just add by value wiht a hash
-        # 1: 3 times, 2: 1 time(s), 3: 7 times
-
-        # we can add to minheap and if already seen avoid it and do the next one
-        heap = []
-        heapq.heapify(heap)
-        countNum = defaultdict(int)
+        numCount = defaultdict(int)
 
         for num in nums:
-            countNum[num] -= 1
-            heapq.heappush(heap, [countNum[num], num])
-
-        result = []
+            numCount[num] += 1
         
-        alreadySeen = set()
-        i = 0
-        while i != k:
-            num = -heapq.heappop(heap)[1]
-            print(num)
-            if num not in alreadySeen:
-                result.append(-1*num)
-                alreadySeen.add(num)
-                i += 1
-            
+        # 1: 3, 2: 2, 3: 1
 
-            
+        desc = sorted(numCount, key= numCount.get, reverse=True)
 
-            
-        return result
+        return desc[0:k]
+
+
+
+        
